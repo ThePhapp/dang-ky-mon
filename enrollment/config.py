@@ -2,6 +2,15 @@
 
 import os
 from pathlib import Path
+import sys
+
+
+def configure_console() -> None:
+    # Windows redirected streams can default to cp1252, which cannot print Vietnamese.
+    if sys.platform == "win32":
+        for stream in (sys.stdout, sys.stderr):
+            if hasattr(stream, "reconfigure"):
+                stream.reconfigure(encoding="utf-8")
 
 
 def rabbitmq_url() -> str:
